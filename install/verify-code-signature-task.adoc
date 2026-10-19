@@ -1,0 +1,181 @@
+---
+permalink: install/verify-code-signature-task.html 
+sidebar: sidebar 
+keywords: mediator, new, release, update, install, verify, code, signature 
+summary: Dovresti verificare la firma del codice di ONTAP Mediator prima di installare il pacchetto di installazione di ONTAP Mediator. 
+---
+= Verifica la firma del codice di ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+NetApp consiglia di verificare la firma del codice di ONTAP Mediator prima dell'installazione. Questo passaggio è facoltativo.
+
+.Prima di iniziare
+Assicurati che il tuo sistema soddisfi questi requisiti prima di verificare la firma del codice di ONTAP Mediator.
+
+[NOTE]
+====
+* A partire dal 15 giugno 2025, non sarà possibile installare o aggiornare a ONTAP Mediator 1.9 e 1.8 perché i certificati di verifica della firma del codice sono scaduti. Invece, installa o aggiorna ONTAP Mediator alla versione 1.10 o successiva.
+* Se il sistema non soddisfa i requisiti indicati di seguito, il processo di verifica non è necessario e puoi passare direttamente a link:install-mediator-pkg-task.html["Installa il pacchetto di installazione di ONTAP Mediator"].
+
+
+====
+* versioni di openssl dalla 1.0.2 alla 3.0 per la verifica di base
+* openssl versione 1.1.0 o successiva per le operazioni di Time Stamping Authority (TSA)
+* Accesso a Internet pubblico per la verifica OCSP
+
+
+Il pacchetto di download include i seguenti file:
+
+[cols="50,50"]
+|===
+
+
+| File | Descrizione 
+
+
+ a| 
+`ONTAP-Mediator-production.pub`
+ a| 
+La chiave pubblica utilizzata per verificare la firma
+
+
+
+ a| 
+`csc-prod-chain-ONTAP-Mediator.pem`
+ a| 
+La catena di attendibilità della CA di certificazione pubblica
+
+
+
+ a| 
+`csc-prod-ONTAP-Mediator.pem`
+ a| 
+Il certificato utilizzato per generare la chiave
+
+
+
+ a| 
+`ontap-mediator-1.12.1`
+ a| 
+L'eseguibile di installazione del prodotto per la versione 1.12
+
+
+
+ a| 
+`ontap-mediator-1.12.1.sig`
+ a| 
+La firma per il programma di installazione, con hash SHA-256 e quindi firmata con RSA utilizzando la chiave csc-prod
+
+
+
+ a| 
+`ontap-mediator-1.12.1.sig.tsr`
+ a| 
+La richiesta di revoca per l'utilizzo da parte di OCSCP della firma dell'installatore
+
+
+
+ a| 
+`ontap-mediator-1.12.1.tsr`
+ a| 
+Il file della richiesta di firma del timestamp
+
+
+
+ a| 
+`tsa-prod-ONTAP-Mediator.pem`
+ a| 
+Il certificato pubblico per il TSR
+
+
+
+ a| 
+`tsa-prod-chain-ONTAP-Mediator.pem`
+ a| 
+La catena CA del certificato pubblico per il TSR
+
+|===
+.Passaggi
+. Esegui il controllo di revoca su `csc-prod-ONTAP-Mediator.pem` utilizzando Online Certificate Status Protocol (OCSP).
++
+.. Trova l'URL OCSP del certificato. I certificati per sviluppatori potrebbero non fornire un URI:
++
+[source, cli]
+----
+openssl x509 -noout -ocsp_uri -in csc-prod-chain-ONTAP-Mediator.pem
+----
+.. Genera una richiesta OCSP per il certificato.
++
+[source, cli]
+----
+openssl ocsp -issuer csc-prod-chain-ONTAP-Mediator.pem -CAfile csc-prod-chain-ONTAP-Mediator.pem -cert csc-prod-ONTAP-Mediator.pem  -reqout req.der
+----
+.. Connettiti a OCSP Manager per inviare la richiesta OCSP:
++
+[source, cli]
+----
+openssl ocsp -issuer csc-prod-chain-ONTAP-Mediator.pem -CAfile csc-prod-chain-ONTAP-Mediator.pem -cert csc-prod-ONTAP-Mediator.pem  -url ${ocsp_uri} -resp_text -respout resp.der -verify_other csc-prod-chain-ONTAP-Mediator.pem
+----
+
+
+. Verifica la catena di fiducia del CSC e le date di scadenza rispetto all'host locale:
++
+[source, cli]
+----
+openssl verify
+----
++
+
+NOTE: La `openssl` versione nel PATH deve avere un certificato valido `cert.pem` (non autofirmato).
+
++
+[source, cli]
+----
+openssl verify -untrusted csc-prod-chain-ONTAP-Mediator.pem -CApath ${OPENSSLDIR} csc-prod-ONTAP-Mediator.pem
+openssl verify -untrusted tsa-prod-chain-ONTAP-Mediator.pem -CApath ${OPENSSLDIR} tsa-prod-ONTAP-Mediator.pem
+----
++
+Il comando non riesce se il certificato di verifica della firma del codice o il certificato di timestamp sono scaduti o non validi. Scarica una versione più recente di ONTAP Mediator.
+
+. Verifica i  `ontap-mediator-1.12.1.sig.tsr` e  `ontap-mediator-1.12.1.tsr` file utilizzando i certificati associati:
++
+[role="tabbed-block"]
+====
+.OpenSSL 3.x
+--
+[source, cli]
+----
+openssl ts -verify -data ontap-mediator-1.12.1.sig -in ontap-mediator-1.12.1.sig.tsr -CAfile tsa-prod-chain-ONTAP-Mediator.pem -untrusted tsa-prod-ONTAP-Mediator.pem
+----
+--
+.OpenSSL 1.x
+--
+[source, cli]
+----
+openssl ts -verify -data ontap-mediator-1.12.1 -in ontap-mediator-1.12.1.tsr -CAfile tsa-prod-chain-ONTAP-Mediator.pem -partial_chain
+----
+--
+====
++
+
+NOTE: `.tsr`I file contengono il timestamp di risposta associato al programma di installazione e la firma del codice. L'elaborazione conferma che il timestamp ha una firma valida da parte di TSA e che il tuo file di input non è stato modificato. Il tuo computer esegue la verifica localmente. Non è necessario accedere ai server di TSA.
+
+. Verifica le firme rispetto alla chiave:
++
+[source, cli]
+----
+openssl -dgst -verify
+----
++
+[source, cli]
+----
+openssl dgst -sha256 -verify ONTAP-Mediator-production.pub -signature ontap-mediator-1.12.1.sig ontap-mediator-1.12.1
+----
+
+
+.E adesso?
+link:install-mediator-pkg-task.html["Installa il pacchetto di installazione di ONTAP Mediator"]

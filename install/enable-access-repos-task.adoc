@@ -1,0 +1,478 @@
+---
+permalink: install/enable-access-repos-task.html 
+sidebar: sidebar 
+keywords: mediator, new, release, update, install, 
+summary: 'Abilita l"accesso ai repository in modo che ONTAP Mediator possa accedere ai pacchetti necessari durante il processo di installazione.' 
+---
+= Fornisci l'accesso al repository per l'installazione di ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Devi abilitare l'accesso ai repository affinché ONTAP Mediator possa accedere ai pacchetti richiesti durante il processo di installazione.
+
+.Passaggi
+. Determina a quali repository devi accedere, come mostrato nella tabella seguente:
++
+[cols="35,65"]
+|===
+
+
+| Se il tuo sistema operativo è... | Devi fornire l'accesso a questi repository... 
+
+
+ a| 
+Oracle Linux 10.x
+ a| 
+** ol-10-for-x86_64-baseos-rpms
+** ol-10-for-x86_64-appstream-rpms
+
+
+
+
+ a| 
+Oracle Linux 9.x
+ a| 
+** ol-9-for-x86_64-baseos-rpms
+** ol-9-for-x86_64-appstream-rpms
+
+
+
+
+ a| 
+RHEL 10.x
+ a| 
+** rhel-10-for-x86_64-baseos-rpms
+** rhel-10-for-x86_64-appstream-rpms
+
+
+
+
+ a| 
+RHEL 9.x
+ a| 
+** rhel-9-for-x86_64-baseos-rpms
+** rhel-9-for-x86_64-appstream-rpms
+
+
+
+
+ a| 
+RHEL 8.x
+ a| 
+** rhel-8-for-x86_64-baseos-rpms
+** rhel-8-for-x86_64-appstream-rpms
+
+
+
+
+ a| 
+RHEL 7.x
+ a| 
+** rhel-7-server-optional-rpms
+
+
+
+
+ a| 
+CentOS 7.x
+ a| 
+** C7.6.1810 - repository di base
+
+
+
+
+ a| 
+Rocky Linux 10
+ a| 
+** appstream
+** baseos
+
+
+
+
+ a| 
+Rocky Linux 9
+ a| 
+** appstream
+** baseos
+
+
+
+
+ a| 
+Rocky Linux 8
+ a| 
+** appstream
+** baseos
+
+
+|===
+. Usa una delle seguenti procedure per abilitare l'accesso ai repository sopra elencati, in modo che ONTAP Mediator possa accedere ai pacchetti necessari durante il processo di installazione.
++
+
+NOTE: Se ONTAP Mediator ha dipendenze da moduli Python presenti nei repository "extras" e "optional", potrebbe essere necessario accedere ai file  `rhel-X-for-x86_64-extras-rpms` e  `rhel-X-for-x86_64-optional-rpms`.
+
++
+.Procedura per il sistema operativo Oracle Linux 10.x
+[%collapsible]
+====
+Utilizza questa procedura se il tuo sistema operativo è *Oracle Linux 10.x* per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti al repository richiesto:
++
+[source, cli]
+----
+subscription-manager repos --enable ol-10-for-x86_64-baseos-rpms
+----
++
+[source, cli]
+----
+subscription-manager repos --enable ol-10-for-x86_64-appstream-rpms
+----
++
+L'esempio seguente mostra l'esecuzione di questo comando:
+
++
+[listing]
+----
+[root@localhost ~]# subscription-manager repos --enable ol-10-for-x86_64-baseos-rpms
+Repository 'ol-10-for-x86_64-baseos-rpms' is enabled for this system.
+[root@localhost ~]# subscription-manager repos --enable ol-10-for-x86_64-appstream-rpms
+Repository 'ol-10-for-x86_64-appstream-rpms' is enabled for this system.
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
++
+[source, cli]
+----
+yum repolist
+----
++
+I repository a cui ti sei appena iscritto dovrebbero comparire nell'elenco.
+
+
+
+====
++
+.Procedura per il sistema operativo Oracle Linux 9.x
+[%collapsible]
+====
+Utilizza questa procedura se il tuo sistema operativo è *Oracle Linux 9.x* per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti al repository richiesto:
++
+[source, cli]
+----
+subscription-manager repos --enable ol-9-for-x86_64-baseos-rpms
+----
++
+[source, cli]
+----
+subscription-manager repos --enable ol-9-for-x86_64-appstream-rpms
+----
++
+L'esempio seguente mostra l'esecuzione di questo comando:
+
++
+[listing]
+----
+[root@localhost ~]# subscription-manager repos --enable ol-9-for-x86_64-baseos-rpms
+Repository 'ol-9-for-x86_64-baseos-rpms' is enabled for this system.
+[root@localhost ~]# subscription-manager repos --enable ol-9-for-x86_64-appstream-rpms
+Repository 'ol-9-for-x86_64-appstream-rpms' is enabled for this system.
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
+
+
+[source, cli]
+----
+yum repolist
+----
+I repository a cui ti sei appena iscritto dovrebbero comparire nell'elenco.
+
+====
++
+.Procedura per il sistema operativo RHEL 10.x
+[%collapsible]
+====
+Se il tuo sistema operativo è *RHEL 10.x*, segui questa procedura per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti al repository richiesto:
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-10-for-x86_64-baseos-rpms
+----
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-10-for-x86_64-appstream-rpms
+----
++
+L'esempio seguente mostra l'esecuzione di questo comando:
+
++
+[listing]
+----
+[root@localhost ~]# subscription-manager repos --enable rhel-10-for-x86_64-baseos-rpms
+Repository 'rhel-10-for-x86_64-baseos-rpms' is enabled for this system.
+[root@localhost ~]# subscription-manager repos --enable rhel-10-for-x86_64-appstream-rpms
+Repository 'rhel-10-for-x86_64-appstream-rpms' is enabled for this system.
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
+
+
+[source, cli]
+----
+yum repolist
+----
+I repository a cui ti sei appena iscritto dovrebbero comparire nell'elenco.
+
+====
++
+.Procedura per il sistema operativo RHEL 9.x
+[%collapsible]
+====
+Se il tuo sistema operativo è *RHEL 9.x*, segui questa procedura per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti al repository richiesto:
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-9-for-x86_64-baseos-rpms
+----
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-9-for-x86_64-appstream-rpms
+----
++
+L'esempio seguente mostra l'esecuzione di questo comando:
+
++
+[listing]
+----
+[root@localhost ~]# subscription-manager repos --enable rhel-9-for-x86_64-baseos-rpms
+Repository 'rhel-9-for-x86_64-baseos-rpms' is enabled for this system.
+[root@localhost ~]# subscription-manager repos --enable rhel-9-for-x86_64-appstream-rpms
+Repository 'rhel-9-for-x86_64-appstream-rpms' is enabled for this system.
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
+
+
+[source, cli]
+----
+yum repolist
+----
+I repository a cui ti sei appena iscritto dovrebbero comparire nell'elenco.
+
+====
++
+.Procedura per il sistema operativo RHEL 8.x
+[%collapsible]
+====
+Se il tuo sistema operativo è *RHEL 8.x*, segui questa procedura per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti al repository richiesto:
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-8-for-x86_64-baseos-rpms
+----
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-8-for-x86_64-appstream-rpms
+----
++
+L'esempio seguente mostra l'esecuzione di questo comando:
+
++
+[listing]
+----
+[root@localhost ~]# subscription-manager repos --enable rhel-8-for-x86_64-baseos-rpms
+Repository 'rhel-8-for-x86_64-baseos-rpms' is enabled for this system.
+[root@localhost ~]# subscription-manager repos --enable rhel-8-for-x86_64-appstream-rpms
+Repository 'rhel-8-for-x86_64-appstream-rpms' is enabled for this system.
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
+
+
+[source, cli]
+----
+yum repolist
+----
+I repository a cui ti sei appena iscritto dovrebbero comparire nell'elenco.
+
+====
++
+.Procedura per il sistema operativo RHEL 7.x
+[%collapsible]
+====
+Se il tuo sistema operativo è *RHEL 7.x*, segui questa procedura per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti al repository richiesto:
++
+[source, cli]
+----
+subscription-manager repos --enable rhel-7-server-optional-rpms
+----
++
+L'esempio seguente mostra l'esecuzione di questo comando:
+
++
+[listing]
+----
+[root@localhost ~]# subscription-manager repos --enable rhel-7-server-optional-rpms
+Repository 'rhel-7-server-optional-rpms' is enabled for this system.
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
+
+
+[source, cli]
+----
+yum repolist
+----
+L'esempio seguente mostra l'esecuzione di questo comando. Il repository "rhel-7-server-optional-rpms" dovrebbe comparire nell'elenco.
+
+[listing]
+----
+[root@localhost ~]# yum repolist
+Loaded plugins: product-id, search-disabled-repos, subscription-manager
+rhel-7-server-optional-rpms | 3.2 kB  00:00:00
+rhel-7-server-rpms | 3.5 kB  00:00:00
+(1/3): rhel-7-server-optional-rpms/7Server/x86_64/group              |  26 kB  00:00:00
+(2/3): rhel-7-server-optional-rpms/7Server/x86_64/updateinfo         | 2.5 MB  00:00:00
+(3/3): rhel-7-server-optional-rpms/7Server/x86_64/primary_db         | 8.3 MB  00:00:01
+repo id                                      repo name                                             status
+rhel-7-server-optional-rpms/7Server/x86_64   Red Hat Enterprise Linux 7 Server - Optional (RPMs)   19,447
+rhel-7-server-rpms/7Server/x86_64            Red Hat Enterprise Linux 7 Server (RPMs)              26,758
+repolist: 46,205
+[root@localhost ~]#
+----
+====
++
+.Procedura per il sistema operativo CentOS 7.x
+[%collapsible]
+====
+Se il tuo sistema operativo è *CentOS 7.x*, segui questa procedura per abilitare l'accesso ai repository:
+
+
+NOTE: Gli esempi seguenti mostrano un repository per CentOS 7.6 e potrebbero non funzionare con altre versioni di CentOS. Utilizza il repository di base per la tua versione di CentOS.
+
+.Passaggi
+.. Aggiungi il repository C7.6.1810 - Base. Il repository del vault C7.6.1810 - Base contiene il pacchetto "kernel-devel" necessario per ONTAP Mediator.
+.. Aggiungi le seguenti righe a /etc/yum.repos.d/CentOS-Vault.repo.
++
+[source, cli]
+----
+[C7.6.1810-base]
+name=CentOS-7.6.1810 - Base
+baseurl=http://vault.centos.org/7.6.1810/os/$basearch/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+enabled=1
+----
+.. Esegui il seguente comando per elencare i repository abilitati:
+
+
+[source, cli]
+----
+yum repolist
+----
+L'esempio seguente mostra l'esecuzione di questo comando. Il repository CentOS-7.6.1810 - Base dovrebbe comparire nell'elenco.
+
+[listing]
+----
+Loaded plugins: fastestmirror
+Loading mirror speeds from cached hostfile
+ * base: distro.ibiblio.org
+ * extras: distro.ibiblio.org
+ * updates: ewr.edge.kernel.org
+C7.6.1810-base                                 | 3.6 kB  00:00:00
+(1/2): C7.6.1810-base/x86_64/group_gz          | 166 kB  00:00:00
+(2/2): C7.6.1810-base/x86_64/primary_db        | 6.0 MB  00:00:04
+repo id                      repo name               status
+C7.6.1810-base/x86_64        CentOS-7.6.1810 - Base  10,019
+base/7/x86_64                CentOS-7 - Base         10,097
+extras/7/x86_64              CentOS-7 - Extras       307
+updates/7/x86_64             CentOS-7 - Updates      1,010
+repolist: 21,433
+[root@localhost ~]#
+----
+====
++
+.Procedura per i sistemi operativi Rocky Linux 10, 9 o 8
+[%collapsible]
+====
+Se il tuo sistema operativo è *Rocky Linux 10*, *Rocky Linux 9* o *Rocky Linux 8*, segui questa procedura per abilitare l'accesso ai repository:
+
+.Passaggi
+.. Iscriviti ai repository richiesti:
++
+[source, cli]
+----
+dnf config-manager --set-enabled baseos
+----
++
+[source, cli]
+----
+dnf config-manager --set-enabled appstream
+----
+.. Esegui un `clean`'operazione:
++
+[source, cli]
+----
+dnf clean all
+----
+.. Verifica l'elenco dei repository:
++
+[source, cli]
+----
+dnf repolist
+----
+
+
+....
+[root@localhost ~]# dnf config-manager --set-enabled baseos
+[root@localhost ~]# dnf config-manager --set-enabled appstream
+[root@localhost ~]# dnf clean all
+[root@localhost ~]# dnf repolist
+repo id                        repo name
+appstream                      Rocky Linux 10 - AppStream
+baseos                         Rocky Linux 10 - BaseOS
+[root@localhost ~]#
+....
+....
+[root@localhost ~]# dnf config-manager --set-enabled baseos
+[root@localhost ~]# dnf config-manager --set-enabled appstream
+[root@localhost ~]# dnf clean all
+[root@localhost ~]# dnf repolist
+repo id                        repo name
+appstream                      Rocky Linux 9 - AppStream
+baseos                         Rocky Linux 9 - BaseOS
+[root@localhost ~]#
+....
+....
+[root@localhost ~]# dnf config-manager --set-enabled baseos
+[root@localhost ~]# dnf config-manager --set-enabled appstream
+[root@localhost ~]# dnf clean all
+[root@localhost ~]# dnf repolist
+repo id                        repo name
+appstream                      Rocky Linux 8 - AppStream
+baseos                         Rocky Linux 8 - BaseOS
+[root@localhost ~]#
+....
+====
+
+
+.E adesso?
+link:download-install-pkg-task.html["Scarica il pacchetto di installazione di ONTAP Mediator"]

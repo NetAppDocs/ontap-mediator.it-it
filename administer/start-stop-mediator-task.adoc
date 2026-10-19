@@ -1,0 +1,70 @@
+---
+permalink: administer/start-stop-mediator-task.html 
+sidebar: sidebar 
+keywords: mediator, start, stop, service, systemctl 
+summary: 'Avvia o arresta ONTAP Mediator e SCST sull"host.' 
+---
+= Avvia e arresta ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Arresta o riavvia ONTAP Mediator e SCST quando devi eseguire la manutenzione dell'host o riattivare il servizio.
+
+
+
+[[stop-ontap-mediator]]
+== Arresta ONTAP Mediator
+
+Per arrestare ONTAP Mediator, esegui i seguenti passaggi:
+
+.Passaggi
+. Arresta ONTAP Mediator:
++
+[source, cli]
+----
+systemctl stop ontap_mediator
+----
+. Interrompi SCST:
++
+[source, cli]
+----
+systemctl stop mediator-scst
+----
+. Disabilita ONTAP Mediator e SCST:
++
+[source, cli]
+----
+systemctl disable ontap_mediator mediator-scst
+----
+
+
+
+
+[[start-ontap-mediator]]
+== Avvia ONTAP Mediator
+
+Per riattivare ONTAP Mediator, esegui i seguenti passaggi:
+
+.Passaggi
+. Abilitare ONTAP Mediator e SCST:
++
+[source, cli]
+----
+systemctl enable ontap_mediator mediator-scst
+----
+. Avvia SCST:
++
+[source, cli]
+----
+systemctl start mediator-scst
+----
+. Avvia ONTAP Mediator:
++
+[source, cli]
+----
+systemctl start ontap_mediator
+----
+

@@ -1,0 +1,225 @@
+---
+permalink: release-notes/whats-new-in-ontap-mediator.html 
+sidebar: sidebar 
+keywords: 'mediator, new, release, update, install, what"s new' 
+summary: Ogni nuova versione include nuove funzionalità di ONTAP Mediator. 
+---
+= Novità di ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Con ogni nuova versione vengono introdotti nuovi miglioramenti a ONTAP Mediator.
+
+
+NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta link:support-matrix.html["matrice di supporto"].
+
+[cols="25,75"]
+|===
+
+
+| Versione ONTAP Mediator | Miglioramenti 
+
+
+ a| 
+1.12.1
+ a| 
+* Supporto per RHEL:
++
+** Compatibile: 10.1 e 9.7.
+** Consigliati: 10.2, 10.0, 9.8, 9.6, 9.4 e 8.10.
+
+
+* Supporto per Rocky Linux 10.2, 9.8 e 8.10.
+* Supporto per Oracle Linux 10.1 e 9.8 con kernel rhck e uek.
+* A partire da ONTAP Mediator 1.12.1 e ONTAP 9.19.1, una singola istanza di ONTAP Mediator configurata con HTTPS può monitorare simultaneamente le seguenti configurazioni:
++
+** Un massimo di dieci configurazioni IP MetroCluster a quattro nodi o cinque a otto nodi se installate su un host con una CPU a 8 core e almeno 16GB di RAM. Vedi link:https://docs.netapp.com/us-en/ontap-metrocluster/install-ip/concept_mediator_requirements.html#mediator-multiple-mccip["Utilizza ONTAP Mediator per monitorare più configurazioni IP MetroCluster"^].
+** Una configurazione IP MetroCluster a quattro nodi e una relazione peer di sincronizzazione attiva SnapMirror se installato su un host con una CPU a 2 core. Vedi link:https://docs.netapp.com/us-en/ontap/snapmirror-active-sync/mediator-install-task.html#ontap-mediator["Configura ONTAP Mediator per SnapMirror active sync"^].
+
+
+* Include un nuovo tool per riparare un'installazione SCST danneggiata. Dopo aver installato ONTAP Mediator, puoi trovare il tool su  `/usr/local/bin/mediator_repair_scst`. Puoi usare il tool dopo un aggiornamento del sistema operativo, se il sistema operativo aggiornato richiede una patch SCST che non è disponibile nel pacchetto SCST predefinito.
+
+
+
+
+ a| 
+1,12
+ a| 
+* Supporto per RHEL:
++
+** Compatibile: 10.1 e 9.7.
+** Consigliati: 10.2, 10.0, 9.8, 9.6, 9.4 e 8.10.
+
+
+* Supporto per Rocky Linux 10.2, 9.8 e 8.10.
+* Supporto per Oracle Linux 10.1 e 9.7 con kernel rhck e uek.
+* A partire da ONTAP 9.19.1 e ONTAP Mediator 1.12, puoi configurare un ONTAP Mediator che utilizza HTTPS per la comunicazione nelle configurazioni IP di MetroCluster. HTTPS offre una maggiore sicurezza crittografando l'intera sessione tramite SSL/TLS. Puoi scegliere di installare ONTAP Mediator con il solo supporto per HTTPS. Il pacchetto SCST non viene installato se utilizzi questo metodo di installazione. link:../install/prepare-install.html#https-iscsi-installation["Scopri di più sulle opzioni di installazione HTTPS e iSCSI per ONTAP Mediator"].
+
+
+
+
+ a| 
+1,11
+ a| 
+* Supporto per RHEL 10.1, 10.0, 9.7, 9.6, 9.4 e 8.10.
+* Supporto per Rocky Linux 10.1, 9.7 e 8.10.
+* Supporto per Oracle Linux 10.0 e 9.6 con kernel rhck e uek.
+* Aggiunge il supporto per IPv6 per le configurazioni IP di MetroCluster.
+* Aggiunge il supporto per fapolicyd.
+
+
+
+
+ a| 
+1,10
+ a| 
+* Supporto per RHEL 10.0, 9.6, 9.4 e 8.10.
+* Supporto per Rocky Linux 10.0, 9.6 e 8.10.
+* Aggiorna la versione base di Python da Python 3.9 a Python 3.12.
+
+
+
+
+ a| 
+1.9.1
+ a| 
+* Supporto per RHEL:
++
+** Compatibile con: 9.3, 9.1, 8.9, 8.7, 8.6, 8.5 e 8.4.
+** Consigliati: 9.5, 9.4, 9.2, 9.0, 8.10 e 8.8.
+
+
+* Supporto per Rocky Linux 9.5 e 8.10.
+* Aggiunge nuovi certificati per la verifica della firma del codice.
+* Aggiunto il supporto per ignorare i controlli della firma del codice utilizzando il `-skip-code-signature-check` flag.
+* Il programma di installazione visualizza avvisi quando rileva certificati di firma del codice scaduti.
+
+
+
+
+ a| 
+1,9
+ a| 
+* Supporto per RHEL:
++
+** Compatibile con: 9.3, 9.1, 8.9, 8.7, 8.6, 8.5 e 8.4.
+** Consigliati: 9.5, 9.4, 9.2, 9.0, 8.10 e 8.8.
+
+
+* Supporto per Rocky Linux 9.5 e 8.10.
+* Supporto FIPS per RHEL e Rocky Linux.
+* Migliorate le prestazioni per una maggiore scalabilità.
+* Nomi file migliorati per semplificare la configurazione dei certificati firmati da PKI.
+
+
+
+
+ a| 
+1,8
+ a| 
+* Supporto per RHEL:
++
+** Compatibile con: 8.7, 8.6, 8.5 e 8.4.
+** Consigliati: 9.4, 9.3, 9.2, 9.1, 9.0, 8.10, 8.9 e 8.8.
+
+
+* Supporto per Rocky Linux 9.4 e 8.10.
+
+
+
+
+ a| 
+1,7
+ a| 
+* Supporto per RHEL:
++
+** Compatibile con: 8.7, 8.6, 8.5 e 8.4.
+** Consigliati: 9.3, 9.2, 9.1, 9.0, 8.9 e 8.8.
+
+
+* Supporto per Rocky Linux 9.3 e 8.9.
+* Supporto per i dati SAN (Subject Alternative Name) nei certificati autofirmati e nei certificati firmati da terze parti.
+
+
+
+
+ a| 
+1,6
+ a| 
+* Aggiornamenti per Python 3.9.
+* Supporto per RHEL:
++
+** Compatibile con: 8.7, 8.6, 8.5 e 8.4.
+** Consigliato: 9.2, 9.1, 9.0 e 8.8.
+
+
+* Supporto per Rocky Linux 9.2 e 8.8.
+* Supporto interrotto per RHEL 7.x / CentOS tutte le versioni.
+
+
+
+
+ a| 
+1,5
+ a| 
+* Supporto per RHEL 8.5, 8.4, 8.3, 8.2, 8.1, 8.0, 7.9, 7.8, 7.7 e 7.6.
+* Supporto per CentOS 7.9, 7.8, 7.7 e 7.6.
+* Include gli avvisi di deprecazione per RHEL 7.x / CentOS 7.x.
+* Ottimizza la velocità per sistemi di sincronizzazione attiva SnapMirror su larga scala.
+* Al programma di installazione è stata aggiunta una firma crittografica.
+
+
+
+
+ a| 
+1,4
+ a| 
+* Supporto per RHEL 8.5, 8.4, 8.3, 8.2, 8.1, 8.0, 7.9, 7.8, 7.7 e 7.6.
+* Supporto per CentOS 7.9, 7.8, 7.7 e 7.6.
+* Aggiunto il supporto per Secure Boot (SB) del firmware basato su UFEI.
+
+
+
+
+ a| 
+1,3
+ a| 
+* Supporto per RHEL 8.3, 8.2, 8.1, 8.0, 7.9, 7.8, 7.7, e 7.6.
+* Supporto per CentOS 7.9, 7.8, 7.7 e 7.6.
+
+
+
+
+ a| 
+1,2
+ a| 
+* Supporto per RHEL 8.1, 8.0, 7.9, 7.8, 7.7 e 7.6.
+* Supporto per CentOS 7.9, 7.8, 7.7 e 7.6.
+* Supporto per caselle di posta HTTPs.
+* Da utilizzare con ONTAP 9.8+ MCC-IP AUSO e SnapMirror active sync ZRTO.
+
+
+
+
+ a| 
+1,1
+ a| 
+* Supporto per RHEL 8.0 e 7.6.
+* Supporto per CentOS 7.6.
+* Elimina le dipendenze da Perl.
+
+
+
+
+ a| 
+1,0
+ a| 
+* Supporto per le caselle di posta iSCSI.
+* Da utilizzare con ONTAP 9.7+ MCC-IP AUSO.
+* Supporto per RHEL/CentOS 7.6.
+
+
+|===

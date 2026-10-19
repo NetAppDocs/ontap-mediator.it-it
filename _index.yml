@@ -1,0 +1,40 @@
+---
+indexpage:
+  title: Documentazione di ONTAP Mediator
+  summary: ONTAP Mediator supporta le funzionalità di ONTAP fornendo un archivio persistente
+    e protetto per i metadati di alta disponibilità (HA), la funzionalità di query
+    sincrona dello stato di integrità dei nodi per agevolare la determinazione del
+    quorum e fungendo da proxy ping per verificare l'attività del controller.
+  keywords: mediator, ONTAP, high-availability, HA, metadata, quorum, controller,
+    liveliness, smbc, metrocluster, snapmirrror active sync
+  lead: ONTAP Mediator supporta SnapMirror active sync e MetroCluster IP fornendo
+    un archivio persistente e protetto per i metadati di high-availability (HA), la
+    funzionalità di query sincrona dello stato dei nodi per agevolare la determinazione
+    del quorum e fungendo da proxy ping per verificare l'operatività del controller.
+  tiles:
+  - title: Inizia
+    links:
+    - title: Scopri ONTAP Mediator
+      url: "/learn-about.html"
+    - title: Avvio rapido
+      url: "/quick-start.html"
+    - title: Note di rilascio
+      url: "/release-notes/whats-new-in-ontap-mediator.html"
+  - title: Installare, aggiornare e configurare
+    links:
+    - title: Installare ONTAP Mediator
+      url: "/install/workflow-summary.html"
+    - title: Aggiorna ONTAP Mediator
+      url: "/administer/upgrade-ontap-mediator-task.html"
+    - title: Usa ONTAP Mediator per SnapMirror active sync e MetroCluster IP
+      url: "/use-mediator-snapmirror-metrocluster-task.html"
+  - title: Altre risorse
+    links:
+    - title: Documentazione ONTAP 9
+      url: https://docs.netapp.com/us-en/ontap/
+    - title: MetroCluster documentazione
+      url: https://docs.netapp.com/us-en/ontap-metrocluster/
+    - title: Riferimento all'API REST di ONTAP
+      url: https://docs.netapp.com/us-en/ontap-restapi/
+    - title: Riferimento CLI di ONTAP
+      url: https://docs.netapp.com/us-en/ontap-cli/

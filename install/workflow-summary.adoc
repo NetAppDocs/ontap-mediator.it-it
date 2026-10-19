@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: install/workflow-summary.html 
+keywords: cluster, setup, set up get started, workflow, summary 
+summary: 'NetApp consiglia di utilizzare System Manager per configurare nuovi cluster. System Manager offre un flusso di lavoro semplice e intuitivo per la configurazione del cluster, inclusa l"assegnazione di un indirizzo IP di gestione del nodo e l"inizializzazione del cluster.' 
+---
+= Riepilogo del flusso di lavoro di installazione di ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+L'installazione di ONTAP Mediator comprende la preparazione all'installazione, la concessione dell'accesso ai repository, il download del pacchetto di installazione, la verifica della firma del codice e l'installazione del pacchetto ONTAP Mediator.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Uno"]link:prepare-install.html["Preparati a installare ONTAP Mediator"]
+[role="quick-margin-para"]
+Per installare ONTAP Mediator, devi assicurarti che tutti i prerequisiti siano soddisfatti.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Due"]link:enable-access-repos-task.html["Fornisci l'accesso al repository"]
+[role="quick-margin-para"]
+Devi abilitare l'accesso ai repository affinché ONTAP Mediator possa accedere ai pacchetti richiesti durante il processo di installazione.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Tre"]link:download-install-pkg-task.html["Scarica il pacchetto di installazione di ONTAP Mediator"]
+[role="quick-margin-para"]
+Scarica il pacchetto di installazione di ONTAP Mediator dalla pagina di download di ONTAP Mediator.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quattro"]link:verify-code-signature-task.html["Verifica la firma del codice del pacchetto di installazione di ONTAP Mediator"]
+[role="quick-margin-para"]
+NetApp consiglia di verificare la firma del codice di ONTAP Mediator prima di installare il pacchetto di installazione di ONTAP Mediator.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Cinque"]link:install-mediator-pkg-task.html["Installa il pacchetto di installazione di ONTAP Mediator"]
+[role="quick-margin-para"]
+Scarica il pacchetto di installazione ed esegui il programma di installazione sull'host.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["Sei"]link:verify-install-task.html["Verifica l'installazione di ONTAP Mediator"]
+[role="quick-margin-para"]
+Dopo aver installato ONTAP Mediator, verifica che sia in esecuzione correttamente.

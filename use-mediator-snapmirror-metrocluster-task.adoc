@@ -1,0 +1,50 @@
+---
+permalink: use-mediator-snapmirror-metrocluster-task.html 
+sidebar: sidebar 
+keywords: ONTAP, mediator, SnapMirror active sync, MetroCluster IP, quorum witness, MAUSO 
+summary: Scopri come ONTAP Mediator monitora le relazioni di sincronizzazione attiva di SnapMirror e le configurazioni IP di MetroCluster, e quante di ciascuna può monitorare simultaneamente una singola istanza. 
+---
+= Usa ONTAP Mediator per SnapMirror active sync e MetroCluster IP
+:allow-uri-read: 
+:icons: font
+:imagesdir: ./media/
+
+
+[role="lead"]
+ONTAP Mediator viene eseguito su un host Linux in un terzo dominio di errore, separato dai tuoi cluster ONTAP, dove fornisce un archivio persistente e protetto per i metadati di alta disponibilità (HA). ONTAP utilizza questo archivio, insieme alle funzioni di query dello stato dei nodi e ping-proxy di Mediator, per monitorare le relazioni di sincronizzazione attiva di SnapMirror e le configurazioni IP di MetroCluster.
+
+
+NOTE: Questa documentazione fa riferimento alla versione on-premises di ONTAP Mediator. Per informazioni su ONTAP Cloud Mediator, disponibile a partire da ONTAP 9.17.1, consulta la documentazione link:https://docs.netapp.com/us-en/ontap/snapmirror-active-sync/index.html["SnapMirror documentazione di active sync"^].
+
+
+
+[[monitor-snapmirror-active-sync-relationships]]
+== Monitora le relazioni di sincronizzazione attiva di SnapMirror
+
+SnapMirror active sync utilizza ONTAP Mediator come testimone passivo per le copie primaria e mirror in un gruppo di coerenza. Se si verifica una partizione di rete o una copia diventa non disponibile, SnapMirror active sync interroga ONTAP Mediator per determinare quale copia continua a gestire le operazioni di I/O e interrompe le operazioni di I/O sull'altra copia.
+
+A partire da ONTAP 9.8, puoi utilizzare qualsiasi versione di ONTAP Mediator per monitorare una relazione di sincronizzazione attiva di SnapMirror.
+
+
+NOTE: Per i limiti relativi al numero di coppie di cluster active sync di SnapMirror che una singola istanza di ONTAP Mediator può monitorare, vedi link:https://docs.netapp.com/us-en/ontap/snapmirror-active-sync/limits-reference.html["Limiti degli oggetti per la sincronizzazione attiva di ONTAP SnapMirror"^].
+
+link:https://docs.netapp.com/us-en/ontap/snapmirror-active-sync/mediator-install-task.html["Configura ONTAP Mediator per SnapMirror active sync"^]
+
+
+
+[[monitor-metrocluster-ip-configurations]]
+== Monitora le configurazioni IP di MetroCluster
+
+In una configurazione IP MetroCluster, ONTAP Mediator memorizza le informazioni sullo stato dei nodi MetroCluster nelle LUN mailbox e aiuta i nodi con uno switchover automatico non pianificato assistito da Mediator (MAUSO) in caso di disastro o di specifici scenari di guasto.
+
+A partire da ONTAP 9.19.1 e ONTAP Mediator 1.12, puoi configurare un ONTAP Mediator che utilizza HTTPS per la comunicazione per monitorare la tua configurazione IP MetroCluster. Quando configuri ONTAP Mediator con il protocollo iSCSI, puoi utilizzare qualsiasi versione di ONTAP Mediator per monitorare una configurazione IP MetroCluster.
+
+
+NOTE: Per i limiti relativi al numero di configurazioni IP di MetroCluster che una singola istanza di ONTAP Mediator può monitorare, vedi link:https://docs.netapp.com/us-en/ontap-metrocluster/install-ip/concept_mediator_requirements.html#mediator-multiple-mccip["Utilizza ONTAP Mediator per monitorare più configurazioni IP MetroCluster"^]
+
+link:https://docs.netapp.com/us-en/ontap-metrocluster/install-ip/concept_mediator_requirements.html["Configura ONTAP Mediator per una configurazione IP MetroCluster"^]
+
+.Informazioni correlate
+* link:https://docs.netapp.com/us-en/ontap/snapmirror-active-sync/architecture-concept.html["Architettura di ONTAP SnapMirror active sync"^]
+* link:https://docs.netapp.com/us-en/ontap-metrocluster/install-ip/concept-ontap-mediator-supports-automatic-unplanned-switchover.html["Scopri il supporto di ONTAP Mediator per il passaggio automatico non pianificato in una configurazione IP MetroCluster"^]
+

@@ -1,0 +1,43 @@
+---
+permalink: administer/uninstall-mediator-task.html 
+sidebar: sidebar 
+keywords: mediator, uninstall, remove, delete 
+summary: 'Rimuovi ONTAP Mediator dall"host.' 
+---
+= Disinstalla ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Se necessario, disinstalla ONTAP Mediator dopo averlo disconnesso da ONTAP.
+
+.Prima di iniziare
+Devi disconnettere ONTAP Mediator da ONTAP prima di rimuoverlo.
+
+.Informazioni su questa attività
+Esegui questa operazione sull'host Linux su cui hai installato ONTAP Mediator.
+
+Se non riesci a eseguire questo comando, potresti doverlo eseguire utilizzando il full path, come mostrato nell'esempio seguente:
+
+`/usr/local/bin/uninstall_ontap_mediator`
+
+.Passaggio
+. Disinstalla ONTAP Mediator:
++
+[source, cli]
+----
+uninstall_ontap_mediator
+----
++
+....
+ [root@mediator-host ~]# uninstall_ontap_mediator
+
+ ONTAP Mediator: Self Extracting Uninstaller
+
+ + Removing ONTAP Mediator. (Log: /tmp/ontap_mediator.GmRGdA/uninstall_ontap_mediator/remove.log)
+ + Remove successful.
+ [root@mediator-host ~]#
+....
+

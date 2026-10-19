@@ -1,0 +1,61 @@
+---
+permalink: install/download-install-pkg-task.html 
+sidebar: sidebar 
+keywords: mediator, new, release, update, install, download, package 
+summary: Scarica il pacchetto di installazione di Mediator come parte del processo di installazione. 
+---
+= Scarica il pacchetto di installazione di ONTAP Mediator
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Scarica il pacchetto di installazione di ONTAP Mediator e installalo.
+
+.Passaggi
+. Scarica il pacchetto di installazione di ONTAP Mediator dalla pagina di download di ONTAP Mediator.
++
+https://mysupport.netapp.com/site/products/all/details/ontap-mediator/downloads-tab["Pagina di download di ONTAP Mediator"^]
+
+. Posizionare il pacchetto di installazione di Mediator nella directory di lavoro corrente:
++
+[source, cli]
+----
+ls ontap-mediator-1.12.1.tgz
+----
++
+....
+ontap-mediator-1.12.1.tgz
+....
++
+
+NOTE: Per le versioni 1.4 e precedenti di ONTAP Mediator, il programma di installazione si chiama `ontap-mediator`.
+
++
+Se il tuo sistema non ha accesso a Internet, assicurati che il programma di installazione possa accedere ai pacchetti necessari.
+
+. Se necessario, sposta il pacchetto di installazione di Mediator nella directory di installazione.
+. Decomprimi il pacchetto di installazione:
++
+[source, cli]
+----
+tar xvfz ontap-mediator-1.12.1.tgz
+----
++
+....
+ontap-mediator-1.12.1/
+ontap-mediator-1.12.1/csc-prod-ONTAP-Mediator.pem
+ontap-mediator-1.12.1/csc-prod-chain-ONTAP-Mediator.pem
+ontap-mediator-1.12.1/tsa-prod-ONTAP-Mediator.pem
+ontap-mediator-1.12.1/tsa-prod-chain-ONTAP-Mediator.pem
+ontap-mediator-1.12.1/ONTAP-Mediator-production.pub
+ontap-mediator-1.12.1/ontap-mediator-1.12.1
+ontap-mediator-1.12.1/ontap-mediator-1.12.1.sig.tsr
+ontap-mediator-1.12.1/ontap-mediator-1.12.1.tsr
+ontap-mediator-1.12.1/ontap-mediator-1.12.1.sig
+....
+
+
+.E adesso?
+link:verify-code-signature-task.html["Verifica la firma del codice di ONTAP Mediator"]

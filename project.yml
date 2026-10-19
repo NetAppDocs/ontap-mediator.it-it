@@ -1,0 +1,78 @@
+---
+settings:
+  name: ONTAP Mediator
+  internal:
+    pdf_enabled: true
+  prod:
+    pdf_enabled: true
+    harmony_enabled: false
+  langs: it-it,us-en,de-de,es-es,fr-fr,pt-br,ja-jp,ko-kr,zh-cn,zh-tw
+sidebar:
+  entries:
+  - title: Documentazione di ONTAP Mediator
+    url: "/index.html"
+  - title: Note di rilascio
+    entries:
+    - title: Novità di ONTAP Mediator
+      url: "/release-notes/whats-new-in-ontap-mediator.html"
+    - title: matrice di supporto
+      url: "/release-notes/support-matrix.html"
+  - title: Inizia
+    entries:
+    - title: Scopri ONTAP Mediator
+      url: "/learn-about.html"
+    - title: Avvio rapido
+      url: "/quick-start.html"
+  - title: Installazione e configurazione
+    entries:
+    - title: Flusso di lavoro
+      url: "/install/workflow-summary.html"
+    - title: Prepararsi all'installazione
+      url: "/install/prepare-install.html"
+    - title: Abilita l'accesso ai repository
+      url: "/install/enable-access-repos-task.html"
+    - title: Scarica il pacchetto di installazione
+      url: "/install/download-install-pkg-task.html"
+    - title: Verifica la firma del codice
+      url: "/install/verify-code-signature-task.html"
+    - title: Installare il pacchetto ONTAP Mediator
+      url: "/install/install-mediator-pkg-task.html"
+    - title: Verifica installazione
+      url: "/install/verify-install-task.html"
+  - title: Usa ONTAP Mediator
+    entries:
+    - title: Usa ONTAP Mediator per SnapMirror active sync e MetroCluster IP
+      url: "/use-mediator-snapmirror-metrocluster-task.html"
+  - title: Gestire ONTAP Mediator
+    entries:
+    - title: Aggiorna ONTAP Mediator
+      entries:
+      - title: Aggiorna ONTAP Mediator
+        url: "/administer/upgrade-ontap-mediator-task.html"
+      - title: Aggiornare il sistema operativo host e ONTAP Mediator
+        url: "/administer/upgrade-host-os-mediator-task.html"
+    - title: Configura gli attributi di ONTAP Mediator
+      url: "/administer/configure-ontap-mediator-attributes.html"
+    - title: Modifica il nome utente e la password di ONTAP Mediator
+      url: "/administer/change-username-password-task.html"
+    - title: Avvia o arresta ONTAP Mediator
+      url: "/administer/start-stop-mediator-task.html"
+    - title: Verifica lo stato di salute di ONTAP Mediator
+      url: "/administer/verify-mediator-health-task.html"
+    - title: Gestisci i certificati
+      entries:
+      - title: Rigenera un certificato temporaneo autofirmato
+        url: "/administer/regenerate-self-signed-certificate-task.html"
+      - title: Sostituisci i certificati autofirmati con certificati attendibili
+        url: "/administer/replace-self-signed-certificates-task.html"
+      - title: Risolvi i problemi relativi ai certificati
+        url: "/administer/troubleshoot-certificate-issues-task.html"
+    - title: Manutenzione del sistema operativo host
+      url: "/administer/host-maintenance-task.html"
+    - title: Disinstalla ONTAP Mediator
+      url: "/administer/uninstall-mediator-task.html"
+  - title: Note legali
+    url: "/legal-notices.html"
+product-family:
+  name: ONTAP
+  repo: ontap-family
