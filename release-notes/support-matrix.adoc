@@ -23,11 +23,50 @@ La tabella seguente elenca i sistemi operativi supportati per ciascuna versione 
 |===
 
 
-| Sistema operativo per ONTAP Mediator | 1.12.1 | 1,12 | 1,11 | 1,10 | 1.9.1 | 1,9 | 1,8 | 1,7 | 1,6 | 1,5 | 1,4 | 1,3 | 1,2 | 1,1 | 1,0 
+| Sistema operativo per ONTAP Mediator | 1,13 | 1.12.1 | 1,12 | 1,11 | 1,10 | 1.9.1 | 1,9 | 1,8 | 1,7 | 1,6 | 1,5 | 1,4 | 1,3 | 1,2 | 1,1 | 1,0 
+
+
+ a| 
+RHEL 10.3
+ a| 
+Sì
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+
 
 
  a| 
 RHEL 10.2
+ a| 
+Sì
  a| 
 Sì
  a| 
@@ -63,6 +102,8 @@ No
 
  a| 
 RHEL 10.1
+ a| 
+Compatibile
  a| 
 Compatibile
  a| 
@@ -107,6 +148,45 @@ Sì
  a| 
 Sì
  a| 
+Sì
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+
+
+
+ a| 
+RHEL 9.9
+ a| 
+Sì
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
+No
+ a| 
 No
  a| 
 No
@@ -133,6 +213,8 @@ No
 
  a| 
 RHEL 9.8
+ a| 
+Sì
  a| 
 Sì
  a| 
@@ -168,6 +250,8 @@ No
 
  a| 
 RHEL 9.7
+ a| 
+Compatibile
  a| 
 Compatibile
  a| 
@@ -212,6 +296,8 @@ Sì
  a| 
 Sì
  a| 
+Sì
+ a| 
 No
  a| 
 No
@@ -239,13 +325,15 @@ No
  a| 
 RHEL 9.5
  a| 
-No
+Compatibile
  a| 
-No
+Compatibile
  a| 
-No
+Compatibile
  a| 
-No
+Compatibile
+ a| 
+Compatibile
  a| 
 Sì
  a| 
@@ -273,6 +361,8 @@ No
 
  a| 
 RHEL 9.4
+ a| 
+Sì
  a| 
 Sì
  a| 
@@ -321,6 +411,8 @@ No
  a| 
 No
  a| 
+No
+ a| 
 Sì
  a| 
 Sì
@@ -343,6 +435,8 @@ No
 
  a| 
 RHEL 9.2
+ a| 
+No
  a| 
 No
  a| 
@@ -391,6 +485,8 @@ No
  a| 
 No
  a| 
+No
+ a| 
 Sì
  a| 
 Sì
@@ -413,6 +509,8 @@ No
 
  a| 
 RHEL 9.0
+ a| 
+No
  a| 
 No
  a| 
@@ -463,6 +561,8 @@ Sì
  a| 
 Sì
  a| 
+Sì
+ a| 
 No
  a| 
 No
@@ -483,6 +583,8 @@ No
 
  a| 
 RHEL 8.9
+ a| 
+No
  a| 
 No
  a| 
@@ -527,6 +629,8 @@ No
  a| 
 No
  a| 
+No
+ a| 
 Sì
  a| 
 Sì
@@ -562,15 +666,17 @@ No
  a| 
 No
  a| 
+No
+ a| 
+Compatibile
+ a| 
 Compatibile
  a| 
 Compatibile
  a| 
-Sì
+Compatibile
  a| 
-Sì
- a| 
-Sì
+Compatibile
  a| 
 No
  a| 
@@ -597,15 +703,17 @@ No
  a| 
 No
  a| 
+No
+ a| 
+Compatibile
+ a| 
 Compatibile
  a| 
 Compatibile
  a| 
-Sì
+Compatibile
  a| 
-Sì
- a| 
-Sì
+Compatibile
  a| 
 No
  a| 
@@ -632,15 +740,17 @@ No
  a| 
 No
  a| 
+No
+ a| 
+Compatibile
+ a| 
 Compatibile
  a| 
 Compatibile
  a| 
-Sì
+Compatibile
  a| 
-Sì
- a| 
-Sì
+Compatibile
  a| 
 Sì
  a| 
@@ -667,15 +777,17 @@ No
  a| 
 No
  a| 
+No
+ a| 
+Compatibile
+ a| 
 Compatibile
  a| 
 Compatibile
  a| 
-Sì
+Compatibile
  a| 
-Sì
- a| 
-Sì
+Compatibile
  a| 
 Sì
  a| 
@@ -693,6 +805,8 @@ No
 
  a| 
 RHEL 8.3
+ a| 
+Obsoleto
  a| 
 Obsoleto
  a| 
@@ -747,6 +861,8 @@ Obsoleto
  a| 
 Obsoleto
  a| 
+Obsoleto
+ a| 
 Sì
  a| 
 Sì
@@ -763,6 +879,8 @@ No
 
  a| 
 RHEL 8.1
+ a| 
+Obsoleto
  a| 
 Obsoleto
  a| 
@@ -817,6 +935,8 @@ Obsoleto
  a| 
 Obsoleto
  a| 
+Obsoleto
+ a| 
 Sì
  a| 
 Sì
@@ -833,6 +953,8 @@ No
 
  a| 
 RHEL e CentOS 7.9
+ a| 
+Obsoleto
  a| 
 Obsoleto
  a| 
@@ -887,6 +1009,8 @@ Obsoleto
  a| 
 Obsoleto
  a| 
+Obsoleto
+ a| 
 Sì
  a| 
 Sì
@@ -922,6 +1046,8 @@ Obsoleto
  a| 
 Obsoleto
  a| 
+Obsoleto
+ a| 
 Sì
  a| 
 Sì
@@ -938,6 +1064,8 @@ No
 
  a| 
 RHEL e CentOS 7.6
+ a| 
+Obsoleto
  a| 
 Obsoleto
  a| 
@@ -998,6 +1126,8 @@ No
  a| 
 No
  a| 
+No
+ a| 
 N/A
  a| 
 N/A
@@ -1009,13 +1139,15 @@ N/A
  a| 
 Rocky Linux 10
  a| 
-Sì (10.2)
+Sì (10.0, 10.1 e 10.2)
  a| 
-Sì (10.2)
+Sì (10.0, 10.1 e 10.2)
  a| 
 Sì (10.0 e 10.1)
  a| 
-Sì
+Sì (10.0 e 10.1)
+ a| 
+Sì (10.0)
  a| 
 No
  a| 
@@ -1043,6 +1175,8 @@ No
 
  a| 
 Rocky Linux 9
+ a| 
+Sì (9.4, 9.6, 9.7 e 9.8)
  a| 
 Sì (9.8)
  a| 
@@ -1093,6 +1227,8 @@ Sì (8.10)
  a| 
 Sì (8.10)
  a| 
+Sì (8.10)
+ a| 
 Sì (8.9)
  a| 
 Sì (8.8)
@@ -1113,6 +1249,8 @@ N/A
 
  a| 
 Oracle Linux 10
+ a| 
+Sì (10.0, 10.1 e 10.2)
  a| 
 Sì (10.1)
  a| 
@@ -1148,6 +1286,8 @@ No
 
  a| 
 Oracle Linux 9
+ a| 
+Sì (9.6, 9.7 e 9.8)
  a| 
 Sì (9.8)
  a| 
@@ -1198,6 +1338,9 @@ La tabella seguente mostra la versione di SCST supportata per ciascuna versione 
 [cols="2*"]
 |===
 | Versione ONTAP Mediator | versione di SCST supportata 
+
+
+| ONTAP Mediator 1.13 | scst-3.10.tar.gz 
 
 
 | ONTAP Mediator 1.12.1 | scst-3.10.tar.gz 

@@ -65,6 +65,8 @@ sidebar:
         url: "/administer/regenerate-self-signed-certificate-task.html"
       - title: Sostituisci i certificati autofirmati con certificati attendibili
         url: "/administer/replace-self-signed-certificates-task.html"
+      - title: Passa al nome comune legacy del certificato CA
+        url: "/administer/switch-ca-certificate-naming-task.html"
       - title: Risolvi i problemi relativi ai certificati
         url: "/administer/troubleshoot-certificate-issues-task.html"
     - title: Manutenzione del sistema operativo host

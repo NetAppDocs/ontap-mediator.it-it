@@ -57,6 +57,7 @@ I file di avviso forniscono informazioni sui diritti d'autore e sulle licenze di
 [[ontap-mediator-for-metrocluster-ip-and-snapmirror-active-sync]]
 == ONTAP Mediator per MetroCluster IP e SnapMirror sincronizzazione attiva
 
+* link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3392667["Avviso per ONTAP Mediator 1.13"^]
 * link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3378665["Avviso per ONTAP Mediator 1.12.1"^]
 * link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3364866["Avviso per ONTAP Mediator 1.11"^]
 * link:https://library.netapp.com/ecm/ecm_download_file/ECMLP3351664["Avviso per ONTAP Mediator 1.10"^]

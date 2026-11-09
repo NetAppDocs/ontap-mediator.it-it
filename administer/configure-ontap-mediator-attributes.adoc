@@ -18,7 +18,7 @@ Puoi configurare gli attributi lato host di ONTAP Mediator, incluse le impostazi
 [[ontap-mediator-configurable-settings]]
 == Impostazioni configurabili di ONTAP Mediator
 
-ONTAP Mediator supporta diverse impostazioni configurabili. I valori predefiniti per queste impostazioni sono forniti in un `low_space_threshold_mib: 10` file di sola lettura. Il file si trova in:
+ONTAP Mediator supporta diverse impostazioni configurabili. I valori predefiniti per queste impostazioni sono forniti in un `ontap_mediator.config.yaml` file di sola lettura. Il file si trova in:
 
 `/opt/netapp/lib/ontap_mediator/ontap_mediator/server_config/ontap_mediator.user_config.yaml`
 

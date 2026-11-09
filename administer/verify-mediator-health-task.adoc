@@ -83,6 +83,10 @@ systemctl status mediator-scst
 
 . Conferma le porte utilizzate da ONTAP Mediator:
 +
+
+NOTE: Per un'installazione solo HTTPS, è prevista solo la porta 31784. I listener sulla porta 3260 nell'esempio seguente si applicano quando è installato SCST.
+
++
 [source, cli]
 ----
 netstat -anlt | grep -E '3260|31784'

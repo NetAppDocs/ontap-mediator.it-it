@@ -24,15 +24,31 @@ NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta 
 
 
  a| 
+1,13
+ a| 
+* Supporto per RHEL:
++
+** Compatibile con: 10.1, 9.7 e 9.5.
+** Consigliati: 10.3, 10.2, 10.0, 9.9, 9.8, 9.6, 9.4 e 8.10.
+
+
+* Supporto per Rocky Linux 10.2, 10.1, 10.0, 9.8, 9.7, 9.6, 9.4 e 8.10.
+* Supporto per Oracle Linux 10.2 (kernel rhck), 10.1 (kernel rhck e uek), 10.0 (kernel uek), 9.8 (kernel uek), 9.7 (kernel rhck e uek) e 9.6 (kernel rhck).
+* I certificati CA autofirmati ora includono un identificatore univoco per installazione nel loro common name, ad esempio `ONTAP Mediator CA 1a2b3c4d`. Questo ti consente di registrare diverse istanze di ONTAP Mediator con lo stesso cluster ONTAP. Se il tuo ONTAP Mediator deve essere associato a una release di ONTAP che non riconosce l'identificatore, puoi passare al common name fisso legacy. link:../administer/switch-ca-certificate-naming-task.html["Scopri come passare al nome comune legacy del certificato CA"].
+
+
+
+
+ a| 
 1.12.1
  a| 
 * Supporto per RHEL:
 +
-** Compatibile: 10.1 e 9.7.
+** Compatibile con: 10.1, 9.7 e 9.5.
 ** Consigliati: 10.2, 10.0, 9.8, 9.6, 9.4 e 8.10.
 
 
-* Supporto per Rocky Linux 10.2, 9.8 e 8.10.
+* Supporto per Rocky Linux 10.2, 10.1, 10.0, 9.8 e 8.10.
 * Supporto per Oracle Linux 10.1 e 9.8 con kernel rhck e uek.
 * A partire da ONTAP Mediator 1.12.1 e ONTAP 9.19.1, una singola istanza di ONTAP Mediator configurata con HTTPS può monitorare simultaneamente le seguenti configurazioni:
 +
@@ -50,11 +66,11 @@ NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta 
  a| 
 * Supporto per RHEL:
 +
-** Compatibile: 10.1 e 9.7.
+** Compatibile con: 10.1, 9.7 e 9.5.
 ** Consigliati: 10.2, 10.0, 9.8, 9.6, 9.4 e 8.10.
 
 
-* Supporto per Rocky Linux 10.2, 9.8 e 8.10.
+* Supporto per Rocky Linux 10.1, 10.0, 9.8 e 8.10.
 * Supporto per Oracle Linux 10.1 e 9.7 con kernel rhck e uek.
 * A partire da ONTAP 9.19.1 e ONTAP Mediator 1.12, puoi configurare un ONTAP Mediator che utilizza HTTPS per la comunicazione nelle configurazioni IP di MetroCluster. HTTPS offre una maggiore sicurezza crittografando l'intera sessione tramite SSL/TLS. Puoi scegliere di installare ONTAP Mediator con il solo supporto per HTTPS. Il pacchetto SCST non viene installato se utilizzi questo metodo di installazione. link:../install/prepare-install.html#https-iscsi-installation["Scopri di più sulle opzioni di installazione HTTPS e iSCSI per ONTAP Mediator"].
 
@@ -64,8 +80,13 @@ NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta 
  a| 
 1,11
  a| 
-* Supporto per RHEL 10.1, 10.0, 9.7, 9.6, 9.4 e 8.10.
-* Supporto per Rocky Linux 10.1, 9.7 e 8.10.
+* Supporto per RHEL:
++
+** Compatibile: 9.5.
+** Consigliati: 10.1, 10.0, 9.7, 9.6, 9.4 e 8.10.
+
+
+* Supporto per Rocky Linux 10.1, 10.0, 9.7 e 8.10.
 * Supporto per Oracle Linux 10.0 e 9.6 con kernel rhck e uek.
 * Aggiunge il supporto per IPv6 per le configurazioni IP di MetroCluster.
 * Aggiunge il supporto per fapolicyd.
@@ -76,8 +97,13 @@ NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta 
  a| 
 1,10
  a| 
-* Supporto per RHEL 10.0, 9.6, 9.4 e 8.10.
-* Supporto per Rocky Linux 10.0, 9.6 e 8.10.
+* Supporto per RHEL:
++
+** Compatibile: 9.5.
+** Consigliato: 10.0, 9.6, 9.4 e 8.10.
+
+
+* Supporto per Rocky Linux 10.0, 9.6, 9.4 e 8.10.
 * Aggiorna la versione base di Python da Python 3.9 a Python 3.12.
 
 
@@ -88,7 +114,7 @@ NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta 
  a| 
 * Supporto per RHEL:
 +
-** Compatibile con: 9.3, 9.1, 8.9, 8.7, 8.6, 8.5 e 8.4.
+** Compatibile: 8.9, 8.7, 8.6, 8.5 e 8.4.
 ** Consigliati: 9.5, 9.4, 9.2, 9.0, 8.10 e 8.8.
 
 
@@ -105,8 +131,8 @@ NOTE: Per informazioni sulla versione del sistema operativo e di SCST, consulta 
  a| 
 * Supporto per RHEL:
 +
-** Compatibile con: 9.3, 9.1, 8.9, 8.7, 8.6, 8.5 e 8.4.
-** Consigliati: 9.5, 9.4, 9.2, 9.0, 8.10 e 8.8.
+** Compatibile: 8.9, 8.7, 8.6, 8.5 e 8.4.
+** Consigliati: 9.4, 9.2, 9.0, 8.10 e 8.8.
 
 
 * Supporto per Rocky Linux 9.5 e 8.10.

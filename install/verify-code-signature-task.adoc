@@ -59,28 +59,28 @@ Il certificato utilizzato per generare la chiave
 
 
  a| 
-`ontap-mediator-1.12.1`
+`ontap-mediator-1.13.0`
  a| 
-L'eseguibile di installazione del prodotto per la versione 1.12
+L'eseguibile di installazione del prodotto per la versione 1.13
 
 
 
  a| 
-`ontap-mediator-1.12.1.sig`
+`ontap-mediator-1.13.0.sig`
  a| 
 La firma per il programma di installazione, con hash SHA-256 e quindi firmata con RSA utilizzando la chiave csc-prod
 
 
 
  a| 
-`ontap-mediator-1.12.1.sig.tsr`
+`ontap-mediator-1.13.0.sig.tsr`
  a| 
 La richiesta di revoca per l'utilizzo da parte di OCSCP della firma dell'installatore
 
 
 
  a| 
-`ontap-mediator-1.12.1.tsr`
+`ontap-mediator-1.13.0.tsr`
  a| 
 Il file della richiesta di firma del timestamp
 
@@ -141,7 +141,7 @@ openssl verify -untrusted tsa-prod-chain-ONTAP-Mediator.pem -CApath ${OPENSSLDIR
 +
 Il comando non riesce se il certificato di verifica della firma del codice o il certificato di timestamp sono scaduti o non validi. Scarica una versione più recente di ONTAP Mediator.
 
-. Verifica i  `ontap-mediator-1.12.1.sig.tsr` e  `ontap-mediator-1.12.1.tsr` file utilizzando i certificati associati:
+. Verifica i  `ontap-mediator-1.13.0.sig.tsr` e  `ontap-mediator-1.13.0.tsr` file utilizzando i certificati associati:
 +
 [role="tabbed-block"]
 ====
@@ -149,14 +149,14 @@ Il comando non riesce se il certificato di verifica della firma del codice o il 
 --
 [source, cli]
 ----
-openssl ts -verify -data ontap-mediator-1.12.1.sig -in ontap-mediator-1.12.1.sig.tsr -CAfile tsa-prod-chain-ONTAP-Mediator.pem -untrusted tsa-prod-ONTAP-Mediator.pem
+openssl ts -verify -data ontap-mediator-1.13.0.sig -in ontap-mediator-1.13.0.sig.tsr -CAfile tsa-prod-chain-ONTAP-Mediator.pem -untrusted tsa-prod-ONTAP-Mediator.pem
 ----
 --
 .OpenSSL 1.x
 --
 [source, cli]
 ----
-openssl ts -verify -data ontap-mediator-1.12.1 -in ontap-mediator-1.12.1.tsr -CAfile tsa-prod-chain-ONTAP-Mediator.pem -partial_chain
+openssl ts -verify -data ontap-mediator-1.13.0 -in ontap-mediator-1.13.0.tsr -CAfile tsa-prod-chain-ONTAP-Mediator.pem -partial_chain
 ----
 --
 ====
@@ -173,7 +173,7 @@ openssl -dgst -verify
 +
 [source, cli]
 ----
-openssl dgst -sha256 -verify ONTAP-Mediator-production.pub -signature ontap-mediator-1.12.1.sig ontap-mediator-1.12.1
+openssl dgst -sha256 -verify ONTAP-Mediator-production.pub -signature ontap-mediator-1.13.0.sig ontap-mediator-1.13.0
 ----
 
 

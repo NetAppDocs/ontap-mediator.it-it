@@ -29,6 +29,10 @@ systemctl stop ontap_mediator
 ----
 . Interrompi SCST:
 +
+
+NOTE: Salta questo passaggio se hai installato ONTAP Mediator con il supporto solo per HTTPS.
+
++
 [source, cli]
 ----
 systemctl stop mediator-scst
@@ -56,6 +60,10 @@ Per riattivare ONTAP Mediator, esegui i seguenti passaggi:
 systemctl enable ontap_mediator mediator-scst
 ----
 . Avvia SCST:
++
+
+NOTE: Salta questo passaggio se hai installato ONTAP Mediator con il supporto solo per HTTPS.
+
 +
 [source, cli]
 ----
